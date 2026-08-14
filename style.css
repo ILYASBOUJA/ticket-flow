@@ -1,0 +1,204 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --container-bg: #ffffff;
+    --text-color: #1e1b4b;
+    --sub-text: #6b7280;
+    --input-bg: #ffffff;
+    --input-border: #e5e7eb;
+}
+
+[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --container-bg: #1e293b;
+    --text-color: #f8fafc;
+    --sub-text: #94a3b8;
+    --input-bg: #0f172a;
+    --input-border: #334155;
+}
+
+* { box-sizing: border-box; font-family: 'Cairo', sans-serif; transition: background 0.3s, color 0.3s; }
+body {
+    background: var(--bg-gradient);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-tabs {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    display: flex;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin: 20px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.nav-btn.active {
+    background: white;
+    color: #7c3aed;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.view-container {
+    display: none;
+    background: var(--container-bg);
+    width: 90%;
+    max-width: 480px;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 0.4s ease-in-out;
+    margin-bottom: 30px;
+}
+.view-container.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 { color: var(--text-color); margin-top: 0; text-align: center; font-size: 22px; }
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: right;
+}
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--sub-text);
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+.input-field {
+    width: 100%;
+    padding: 12px;
+    background: var(--input-bg);
+    color: var(--text-color);
+    border: 2px solid var(--input-border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+.input-field:focus { border-color: #7c3aed; }
+
+.btn-action {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    transition: 0.3s;
+    margin-top: 10px;
+}
+.btn-action:hover { transform: translateY(-2px); }
+
+.btn-admin {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.screen-box {
+    background: var(--input-bg);
+    border: 2px dashed var(--input-border);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin: 20px 0;
+}
+.big-number {
+    font-size: 55px;
+    font-weight: 900;
+    color: #4f46e5;
+    margin: 5px 0;
+}
+
+/* --- تصميم التذكرة المطبوعة الاحترافية مع لوجو عريض وكبير --- */
+.ticket-receipt {
+    background: #ffffff;
+    border: 3px solid #7c3aed;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    margin-top: 25px;
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.15);
+    display: none;
+    position: relative;
+    overflow: hidden;
+    color: #000;
+}
+.ticket-receipt::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed, #10b981);
+}
+.ticket-watermark {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+}
+.ticket-content-wrapper { position: relative; z-index: 1; }
+
+.ticket-logo-img {
+    max-width: 150px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.ticket-title-ar { font-size: 18px; font-weight: 800; color: #1e1b4b; }
+.ticket-title-fr { font-size: 13px; font-weight: 600; color: #6b7280; margin-bottom: 12px; }
+
+.ticket-number-box {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+    border: 2px dashed #7c3aed;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+.ticket-num-val { font-size: 48px; font-weight: 900; color: #7c3aed; }
+.ticket-info { font-size: 13px; color: #374151; font-weight: 600; margin: 5px 0; }
+.ticket-footer { font-size: 11px; color: #9ca3af; margin-top: 15px; border-top: 1px dashed #e5e7eb; padding-top: 10px; }
+
+@media print {
+    body * { visibility: hidden; }
+    #ticketReceipt, #ticketReceipt * { visibility: visible; }
+    #ticketReceipt {
+        position: absolute; left: 0; top: 0; width: 100%;
+        border: 3px solid #7c3aed !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .nav-tabs, .view-container:not(#customerView), .btn-action { display: none !important; }
+}
